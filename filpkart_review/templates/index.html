@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Flipkart Review Sentiment Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Flipkart Review Sentiment Analysis</h1>
+
+<form action="/predict" method="post">
+
+<textarea name="review" placeholder="Enter your review here..." required></textarea>
+
+<br>
+
+<button type="submit">Analyze Review</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+<h2>Prediction : {{prediction}}</h2>
+<h3>Confidence : {{confidence}} %</h3>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

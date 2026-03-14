@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Thyroid Disease Prediction</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+}
+
+.container{
+width:600px;
+margin:auto;
+margin-top:60px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+
+button{
+padding:10px 20px;
+background:#007BFF;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Thyroid Disease Prediction</h2>
+
+<form action="/predict" method="post">
+
+<input type="number" step="any" name="age" placeholder="Age" required>
+<input type="number" step="any" name="sex" placeholder="Sex (0/1)" required>
+<input type="number" step="any" name="on_thyroxine" placeholder="On Thyroxine (0/1)" required>
+<input type="number" step="any" name="query_on_thyroxine" placeholder="Query On Thyroxine (0/1)" required>
+<input type="number" step="any" name="on_antithyroid_medication" placeholder="Antithyroid Medication (0/1)" required>
+<input type="number" step="any" name="sick" placeholder="Sick (0/1)" required>
+<input type="number" step="any" name="pregnant" placeholder="Pregnant (0/1)" required>
+<input type="number" step="any" name="thyroid_surgery" placeholder="Thyroid Surgery (0/1)" required>
+<input type="number" step="any" name="I131_treatment" placeholder="I131 Treatment (0/1)" required>
+<input type="number" step="any" name="query_hypothyroid" placeholder="Query Hypothyroid (0/1)" required>
+<input type="number" step="any" name="query_hyperthyroid" placeholder="Query Hyperthyroid (0/1)" required>
+<input type="number" step="any" name="lithium" placeholder="Lithium (0/1)" required>
+<input type="number" step="any" name="goitre" placeholder="Goitre (0/1)" required>
+<input type="number" step="any" name="tumor" placeholder="Tumor (0/1)" required>
+<input type="number" step="any" name="hypopituitary" placeholder="Hypopituitary (0/1)" required>
+<input type="number" step="any" name="psych" placeholder="Psych (0/1)" required>
+
+<input type="number" step="any" name="TSH" placeholder="TSH">
+<input type="number" step="any" name="T3" placeholder="T3">
+<input type="number" step="any" name="TT4" placeholder="TT4">
+<input type="number" step="any" name="T4U" placeholder="T4U">
+<input type="number" step="any" name="FTI" placeholder="FTI">
+
+<input type="number" step="any" name="TSH_measured" placeholder="TSH Measured (0/1)">
+<input type="number" step="any" name="T3_measured" placeholder="T3 Measured (0/1)">
+<input type="number" step="any" name="TT4_measured" placeholder="TT4 Measured (0/1)">
+<input type="number" step="any" name="T4U_measured" placeholder="T4U Measured (0/1)">
+
+<br><br>
+<h2>{{ prediction_text }}</h2>
+<button type="submit">Predict</button>
+
+</form>
